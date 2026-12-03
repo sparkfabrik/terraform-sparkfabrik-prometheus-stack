@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Bugfix: the Grafana ingress basic auth Secret stores the password as a bcrypt hash in `auth`, in place of `{PLAIN}`, which Traefik's ingress-nginx provider rejects. The `username` and `password` keys still hold the plain values. Requires the `hashicorp/random` provider 3.4 or later.
+
 ## [5.0.1] - 2025-09-02
 
 [Compare with previous version](https://github.com/sparkfabrik/terraform-sparkfabrik-prometheus-stack/compare/5.0.0...5.0.1)

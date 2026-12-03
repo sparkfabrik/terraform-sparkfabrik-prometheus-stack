@@ -71,7 +71,7 @@ resource "kubernetes_secret_v1" "kube_prometheus_ingress_auth" {
   data = {
     username = var.grafana_ingress_basic_auth_username
     password = random_password.basic_auth_password.result
-    auth     = "${var.grafana_ingress_basic_auth_username}:{PLAIN}${random_password.basic_auth_password.result}"
+    auth     = "${var.grafana_ingress_basic_auth_username}:${random_password.basic_auth_password.bcrypt_hash}"
   }
 
   type = "kubernetes.io/basic-auth"
