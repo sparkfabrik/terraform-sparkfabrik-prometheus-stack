@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-03
+
+[Compare with previous version](https://github.com/sparkfabrik/terraform-sparkfabrik-prometheus-stack/compare/5.0.1...5.1.0)
+
 ### Added
 
 - `grafana_ingress_acme_edit_in_place` variable, default `true`, to turn off ACME HTTP-01 edit-in-place on the Grafana Ingress.
