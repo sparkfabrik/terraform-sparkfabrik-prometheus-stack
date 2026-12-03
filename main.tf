@@ -12,6 +12,7 @@ locals {
       grafana_ingress_host                = var.grafana_ingress_host
       grafana_ingress_class               = var.grafana_ingress_class
       grafana_cluster_issuer_name         = var.grafana_cluster_issuer_name
+      grafana_ingress_acme_edit_in_place  = var.grafana_ingress_acme_edit_in_place
       cert_manager_secret_name            = local.cert_manager_secret_name
       grafana_ingress_basic_auth_username = var.grafana_ingress_basic_auth_username
       grafana_ingress_basic_auth_message  = var.grafana_ingress_basic_auth_message
@@ -71,7 +72,7 @@ resource "kubernetes_secret_v1" "kube_prometheus_ingress_auth" {
   data = {
     username = var.grafana_ingress_basic_auth_username
     password = random_password.basic_auth_password.result
-    auth     = "${var.grafana_ingress_basic_auth_username}:{PLAIN}${random_password.basic_auth_password.result}"
+    auth     = "${var.grafana_ingress_basic_auth_username}:${random_password.basic_auth_password.bcrypt_hash}"
   }
 
   type = "kubernetes.io/basic-auth"
