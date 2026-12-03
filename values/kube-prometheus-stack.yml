@@ -26,7 +26,7 @@ grafana:
     annotations:
       %{~ if trimspace(grafana_cluster_issuer_name) != "" ~}
       cert-manager.io/cluster-issuer: "${grafana_cluster_issuer_name}"
-      acme.cert-manager.io/http01-edit-in-place: "true"
+      acme.cert-manager.io/http01-edit-in-place: "${grafana_ingress_acme_edit_in_place}"
       %{~ endif ~}
       %{~ if trimspace(grafana_ingress_basic_auth_username) != "" ~}
       nginx.ingress.kubernetes.io/auth-type: "basic"

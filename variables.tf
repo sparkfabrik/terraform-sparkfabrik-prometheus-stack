@@ -51,6 +51,12 @@ variable "grafana_cluster_issuer_name" {
   default     = ""
 }
 
+variable "grafana_ingress_acme_edit_in_place" {
+  type        = bool
+  description = "Answer the ACME HTTP-01 challenge by editing the Grafana Ingress itself (acme.cert-manager.io/http01-edit-in-place). Set it to false when an Ingress controller would put the challenge behind the basic auth: cert-manager then answers with a separate solver Ingress. Used only when grafana_cluster_issuer_name is set."
+  default     = true
+}
+
 variable "grafana_tls_secret_name" {
   type        = string
   description = "TLS secret name. If the variable is left empty, the value will be filled by the module using default value."

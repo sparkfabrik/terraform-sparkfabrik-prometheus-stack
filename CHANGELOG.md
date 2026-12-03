@@ -7,7 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Bugfix: the Grafana ingress basic auth Secret stores the password as a bcrypt hash in `auth`, in place of `{PLAIN}`, which Traefik's ingress-nginx provider rejects. The `username` and `password` keys still hold the plain values. Requires the `hashicorp/random` provider 3.4 or later.
+### Added
+
+- `grafana_ingress_acme_edit_in_place` variable, default `true`, to turn off ACME HTTP-01 edit-in-place on the Grafana Ingress.
+
+### Changed
+
+- The `hashicorp/random` provider requirement is now `>= 3.4.3`.
+
+### Fixed
+
+- The Grafana ingress basic auth Secret stores a bcrypt hash in `auth` in place of the `{PLAIN}` password; the `username` and `password` keys keep the plain values.
 
 ## [5.0.1] - 2025-09-02
 

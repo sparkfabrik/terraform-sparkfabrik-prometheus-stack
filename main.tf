@@ -12,6 +12,7 @@ locals {
       grafana_ingress_host                = var.grafana_ingress_host
       grafana_ingress_class               = var.grafana_ingress_class
       grafana_cluster_issuer_name         = var.grafana_cluster_issuer_name
+      grafana_ingress_acme_edit_in_place  = var.grafana_ingress_acme_edit_in_place
       cert_manager_secret_name            = local.cert_manager_secret_name
       grafana_ingress_basic_auth_username = var.grafana_ingress_basic_auth_username
       grafana_ingress_basic_auth_message  = var.grafana_ingress_basic_auth_message
